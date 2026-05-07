@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funny Surprise 😜</title>
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      width: 90%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 0.7s ease;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4b7d;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe6ec;
+    }
+
+    .btn-container {
+      position: relative;
+      height: 150px;
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 55%;
+      top: 40%;
+    }
+
+    #yesBtn {
+      position: absolute;
+      left: 15%;
+      top: 40%;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div class="emoji">🎁</div>
+    <h1>Open Up For Surprise 😏</h1>
+    <button onclick="nextPage('page1','page2')">Open</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="emoji">🤣</div>
+    <h1>Welcome Brainless Ipsita</h1>
+    <p>You officially entered the donkey zone 🫏</p>
+    <button onclick="nextPage('page2','page3')">Next ➜</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page3">
+    <div class="emoji">🤔</div>
+    <h1>Question Time!</h1>
+    <p>Are you a donkey? 🫏</p>
+
+    <div class="btn-container">
+      <button id="yesBtn" onclick="nextPage('page3','page4')">Yes 😎</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page" id="page4">
+    <div class="emoji">🎉</div>
+    <h1>I Knew It 😂</h1>
+    <p>
+      You're a brainless donkey 🫏💖<br><br>
+      But honestly...<br>
+      You're the BEST donkey I have ever met 🤣✨<br><br>
+      I'm super lucky to have a funny friend like you 💕
+    </p>
+  </div>
+
+  <script>
+    // Change Pages
+    function nextPage(current, next) {
+      document.getElementById(current).classList.remove("active");
+      document.getElementById(next).classList.add("active");
+
+      // Confetti Effect
+      confetti({
+        particleCount: 120,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Moving NO Button
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+      const x = Math.random() * 200;
+      const y = Math.random() * 80;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+  </script>
+
+</body>
+</html>
